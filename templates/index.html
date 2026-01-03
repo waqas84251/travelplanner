@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Professional Travel Planner using Graph Algorithms - Find shortest paths between cities using BFS and Dijkstra's algorithm">
+    <meta name="author" content="Travel Planner Team">
+    <title>Travel Planner - Graph Algorithms</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path
+                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                        </path>
+                        <path d="M2 12h20"></path>
+                    </svg>
+                    <h1>Travel Planner</h1>
+                </div>
+                <p class="tagline">Smart Route Planning with Graph Algorithms</p>
+                
+                <!-- Project Resources Section -->
+                <div class="resources-grid">
+                    <a href="/presentation" class="resource-card primary">
+                        <div class="resource-icon">🎓</div>
+                        <div class="resource-info">
+                            <h3>Presentation</h3>
+                            <p>View project slides & details</p>
+                        </div>
+                        <div class="resource-arrow">→</div>
+                    </a>
+                    
+                    <a href="/guide" class="resource-card secondary">
+                        <div class="resource-icon">🛠️</div>
+                        <div class="resource-info">
+                            <h3>How it Works</h3>
+                            <p>User guide & testing steps</p>
+                        </div>
+                        <div class="resource-arrow">→</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+
+            <!-- Introduction Section -->
+            <section class="intro-section">
+                <h2 class="section-title">Welcome to Travel Planner</h2>
+                <p class="intro-text">
+                    Plan your travel routes efficiently using advanced graph algorithms.
+                    Add cities, define routes with distances, and let our algorithms find the optimal path for you.
+                </p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🗺️</div>
+                        <h3>Dynamic Graph</h3>
+                        <p>Build custom city networks with flexible routing</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Smart Algorithms</h3>
+                        <p>Choose between BFS and Dijkstra's algorithm</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Instant Results</h3>
+                        <p>Get optimal paths calculated in milliseconds</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Input Form Section -->
+            <section class="form-section">
+                <h2 class="section-title">Plan Your Route</h2>
+
+                <form id="travelForm" class="travel-form">
+
+                    <!-- Cities Input -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="label-icon">📍</span>
+                            Cities
+                        </label>
+                        <div id="citiesContainer" class="input-list">
+                            <div class="input-row">
+                                <input type="text" class="form-input city-input"
+                                    placeholder="Enter city name (e.g., New York)" required>
+                                <button type="button" class="btn-remove" onclick="removeCity(this)" title="Remove city">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-add" onclick="addCity()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add City
+                        </button>
+                    </div>
+
+                    <!-- Routes Input -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="label-icon">🛣️</span>
+                            Routes & Distances
+                        </label>
+                        <div id="routesContainer" class="input-list">
+                            <div class="route-row">
+                                <input type="text" class="form-input route-from" placeholder="From city" required>
+                                <span class="route-arrow">→</span>
+                                <input type="text" class="form-input route-to" placeholder="To city" required>
+                                <input type="number" class="form-input route-distance" placeholder="Distance" min="0"
+                                    step="0.1" required>
+                                <span class="distance-unit">km</span>
+                                <button type="button" class="btn-remove" onclick="removeRoute(this)"
+                                    title="Remove route">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-add" onclick="addRoute()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Route
+                        </button>
+                    </div>
+
+                    <!-- Source and Destination -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">
+                                <span class="label-icon">🚀</span>
+                                Source City
+                            </label>
+                            <input type="text" id="sourceCity" class="form-input" placeholder="Starting point" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">
+                                <span class="label-icon">🎯</span>
+                                Destination City
+                            </label>
+                            <input type="text" id="destinationCity" class="form-input" placeholder="End point" required>
+                        </div>
+                    </div>
+
+                    <!-- Algorithm Selection -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="label-icon">🧮</span>
+                            Algorithm
+                        </label>
+                        <div class="algorithm-options">
+                            <label class="radio-card">
+                                <input type="radio" name="algorithm" value="dijkstra" checked>
+                                <div class="radio-content">
+                                    <div class="radio-header">
+                                        <span class="radio-title">Dijkstra's Algorithm</span>
+                                        <span class="radio-badge">Recommended</span>
+                                    </div>
+                                    <p class="radio-description">Finds shortest path by total distance (considers edge
+                                        weights)</p>
+                                </div>
+                            </label>
+                            <label class="radio-card">
+                                <input type="radio" name="algorithm" value="bfs">
+                                <div class="radio-content">
+                                    <div class="radio-header">
+                                        <span class="radio-title">BFS (Breadth-First Search)</span>
+                                    </div>
+                                    <p class="radio-description">Finds shortest path by number of hops (ignores
+                                        distances)</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="calculateBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="9 11 12 14 22 4"></polyline>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                            </svg>
+                            Calculate Route
+                        </button>
+                        <button type="button" class="btn-secondary" onclick="resetForm()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="1 4 1 10 7 10"></polyline>
+                                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                            </svg>
+                            Reset
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <h2 class="section-title">Route Results</h2>
+                <div class="results-card">
+                    <div class="results-header">
+                        <div class="result-badge" id="algorithmBadge">Dijkstra's Algorithm</div>
+                        <button class="btn-close" onclick="closeResults()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="results-body">
+                        <div class="result-item">
+                            <span class="result-label">From:</span>
+                            <span class="result-value" id="resultSource">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">To:</span>
+                            <span class="result-value" id="resultDestination">-</span>
+                        </div>
+                        <div class="result-divider"></div>
+                        <div class="result-path">
+                            <span class="result-label">Optimal Path:</span>
+                            <div class="path-visualization" id="pathVisualization">
+                                <!-- Path will be inserted here -->
+                            </div>
+                        </div>
+                        <div class="result-divider"></div>
+                        <div class="result-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon">📏</div>
+                                <div class="stat-content">
+                                    <div class="stat-label">Total Distance</div>
+                                    <div class="stat-value" id="totalDistance">0 km</div>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🔢</div>
+                                <div class="stat-content">
+                                    <div class="stat-label">Number of Hops</div>
+                                    <div class="stat-value" id="totalHops">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section id="errorSection" class="error-section hidden">
+                <div class="error-card">
+                    <div class="error-icon">⚠️</div>
+                    <h3 class="error-title">Error</h3>
+                    <p class="error-message" id="errorMessage">An error occurred</p>
+                    <button class="btn-secondary" onclick="closeError()">Close</button>
+                </div>
+            </section>
+
+            <!-- Algorithm Explanation Section -->
+            <section class="explanation-section">
+                <h2 class="section-title">Understanding the Algorithms</h2>
+                <div class="explanation-grid">
+                    <div class="explanation-card">
+                        <h3 class="explanation-title">
+                            <span class="explanation-icon">🎯</span>
+                            Dijkstra's Algorithm
+                        </h3>
+                        <p class="explanation-text">
+                            <strong>Best for:</strong> Finding the shortest path considering actual distances (weighted
+                            edges).
+                        </p>
+                        <p class="explanation-text">
+                            <strong>How it works:</strong> Uses a priority queue to explore cities in order of their
+                            distance from the source.
+                            Always selects the closest unvisited city, guaranteeing the shortest weighted path.
+                        </p>
+                        <p class="explanation-text">
+                            <strong>Time Complexity:</strong> O((V + E) log V) where V = cities, E = routes
+                        </p>
+                        <p class="explanation-text">
+                            <strong>Use case:</strong> When you want to minimize total travel distance or cost.
+                        </p>
+                    </div>
+
+                    <div class="explanation-card">
+                        <h3 class="explanation-title">
+                            <span class="explanation-icon">🔍</span>
+                            BFS (Breadth-First Search)
+                        </h3>
+                        <p class="explanation-text">
+                            <strong>Best for:</strong> Finding the shortest path by number of stops (unweighted edges).
+                        </p>
+                        <p class="explanation-text">
+                            <strong>How it works:</strong> Explores cities level by level, visiting all neighbors before
+                            moving to the next level.
+                            Finds the path with the fewest number of cities.
+                        </p>
+                        <p class="explanation-text">
+                            <strong>Time Complexity:</strong> O(V + E) where V = cities, E = routes
+                        </p>
+                        <p class="explanation-text">
+                            <strong>Use case:</strong> When you want to minimize the number of stops, regardless of
+                            distance.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Travel Planner. Built with Python, Flask, and Graph Algorithms.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

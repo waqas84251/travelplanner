@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Presentation - Travel Planner</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .presentation-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: var(--spacing-2xl) var(--spacing-lg);
+        }
+
+        .slide {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-2xl);
+            margin-bottom: var(--spacing-2xl);
+            box-shadow: var(--shadow-lg);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .slide-header {
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .slide-number {
+            background: var(--gradient-primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .slide-title {
+            font-size: 2rem;
+            color: var(--text-primary);
+            margin: 0;
+        }
+
+        .slide-content {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .highlight-box {
+            background: var(--bg-secondary);
+            border-left: 4px solid var(--primary-color);
+            padding: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .concept-card {
+            background: var(--bg-secondary);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .concept-card:hover {
+            transform: translateY(-5px);
+            border: 1px solid var(--primary-color);
+        }
+
+        .concept-icon {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-md);
+            display: block;
+        }
+
+        .back-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        code {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+        }
+
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        .comparison-table th {
+            background: var(--bg-secondary);
+            color: var(--primary-light);
+        }
+
+        @media print {
+            .back-btn {
+                display: none;
+            }
+
+            .slide {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+
+            body {
+                background: white;
+                color: black;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Back Button -->
+    <a href="/" class="btn-primary back-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        Back to App
+    </a>
+
+    <div class="presentation-container">
+        <!-- Title Slide -->
+        <div class="slide" style="text-align: center; padding: 4rem 2rem;">
+            <div class="logo-icon" style="width: 80px; height: 80px; margin: 0 auto 2rem; color: var(--primary-color);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                    </path>
+                    <path d="M2 12h20"></path>
+                </svg>
+            </div>
+            <h1
+                style="font-size: 3.5rem; margin-bottom: 1rem; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Travel Planner</h1>
+            <h2 style="color: var(--text-secondary); font-weight: 300; margin-bottom: 3rem;">Graph Algorithms Project
+            </h2>
+            <div
+                style="display: inline-block; text-align: left; background: var(--bg-secondary); padding: 2rem; border-radius: var(--radius-lg);">
+                <p><strong>Course:</strong> Data Structures and Algorithms</p>
+                <p><strong>Project:</strong> Shortest Path Finder</p>
+                <p><strong>Tech Stack:</strong> Python, Flask, Graph Theory</p>
+            </div>
+        </div>
+
+        <!-- Slide 1: Introduction -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">1</div>
+                <h2 class="slide-title">What is a Graph?</h2>
+            </div>
+            <div class="slide-content">
+                <p>Imagine a map with cities and roads connecting them. In computer science, we call this a
+                    <strong>Graph</strong>.</p>
+
+                <div class="concept-grid">
+                    <div class="concept-card">
+                        <span class="concept-icon">🏙️</span>
+                        <h3>Nodes (Vertices)</h3>
+                        <p>These represent the <strong>Cities</strong> in our map.</p>
+                    </div>
+                    <div class="concept-card">
+                        <span class="concept-icon">🛣️</span>
+                        <h3>Edges</h3>
+                        <p>These are the <strong>Roads</strong> connecting the cities.</p>
+                    </div>
+                    <div class="concept-card">
+                        <span class="concept-icon">📏</span>
+                        <h3>Weights</h3>
+                        <p>This is the <strong>Distance</strong> (km) of each road.</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Real-Life Example:</strong> Just like Google Maps uses graphs to find the best route from
+                    your home to school!
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: The Problem -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">2</div>
+                <h2 class="slide-title">The Problem We Solved</h2>
+            </div>
+            <div class="slide-content">
+                <p>When traveling, people often have two different goals:</p>
+
+                <div style="display: flex; gap: 2rem; margin: 2rem 0;">
+                    <div
+                        style="flex: 1; padding: 1.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-lg);">
+                        <h3 style="color: var(--primary-light);">Goal A: Shortest Distance</h3>
+                        <p>I want to drive the minimum number of kilometers to save gas.</p>
+                    </div>
+                    <div
+                        style="flex: 1; padding: 1.5rem; border: 1px solid var(--border-color); border-radius: var(--radius-lg);">
+                        <h3 style="color: var(--secondary-color);">Goal B: Fewest Stops</h3>
+                        <p>I want to pass through the minimum number of cities to save time.</p>
+                    </div>
+                </div>
+
+                <p>Our application solves <strong>BOTH</strong> problems using two different algorithms!</p>
+            </div>
+        </div>
+
+        <!-- Slide 3: Algorithms -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">3</div>
+                <h2 class="slide-title">The Algorithms</h2>
+            </div>
+            <div class="slide-content">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>BFS (Breadth-First Search)</th>
+                            <th>Dijkstra's Algorithm</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Goal</strong></td>
+                            <td>Finds path with <strong>fewest stops</strong></td>
+                            <td>Finds path with <strong>shortest distance</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>How it works</strong></td>
+                            <td>Explores level by level (like ripples in water)</td>
+                            <td>Always picks the closest unvisited city</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Best for</strong></td>
+                            <td>Unweighted graphs (all roads equal)</td>
+                            <td>Weighted graphs (roads have distances)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Real use</strong></td>
+                            <td>Social Networks (Friends of friends)</td>
+                            <td>GPS Navigation (Google Maps)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Slide 4: How It Works -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">4</div>
+                <h2 class="slide-title">How It Works (Under the Hood)</h2>
+            </div>
+            <div class="slide-content">
+                <p>We used an <strong>Adjacency List</strong> to store our graph data structure efficiently.</p>
+
+                <pre>
+# Python Representation of our Graph
+graph = {
+    'New York': [('Boston', 215), ('Philadelphia', 95)],
+    'Boston': [('New York', 215)],
+    'Philadelphia': [('New York', 95), ('Washington DC', 140)]
+}
+                </pre>
+
+                <div class="highlight-box">
+                    <strong>Why Python & Flask?</strong>
+                    <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                        <li><strong>Python:</strong> Excellent for implementing complex algorithms cleanly.</li>
+                        <li><strong>Flask:</strong> Lightweight web framework to connect our Python logic to the web
+                            browser.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Features -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">5</div>
+                <h2 class="slide-title">Key Features</h2>
+            </div>
+            <div class="slide-content">
+                <div class="concept-grid">
+                    <div class="concept-card">
+                        <span class="concept-icon">⚡</span>
+                        <h3>Dynamic Graph</h3>
+                        <p>Add/Remove cities and routes instantly</p>
+                    </div>
+                    <div class="concept-card">
+                        <span class="concept-icon">📱</span>
+                        <h3>Responsive</h3>
+                        <p>Works beautifully on mobile & desktop</p>
+                    </div>
+                    <div class="concept-card">
+                        <span class="concept-icon">🛡️</span>
+                        <h3>Robust</h3>
+                        <p>Comprehensive error handling & validation</p>
+                    </div>
+                    <div class="concept-card">
+                        <span class="concept-icon">🧪</span>
+                        <h3>Tested</h3>
+                        <p>100% Pass rate on automated tests</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Conclusion -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-number">6</div>
+                <h2 class="slide-title">Conclusion</h2>
+            </div>
+            <div class="slide-content">
+                <p>This project demonstrates how abstract computer science concepts (Graphs) can be applied to solve
+                    real-world problems (Travel Planning).</p>
+
+                <div style="margin-top: 2rem;">
+                    <h3>What We Learned:</h3>
+                    <ul style="line-height: 2; margin-left: 1.5rem;">
+                        <li>✅ How to implement BFS and Dijkstra algorithms</li>
+                        <li>✅ How to build a full-stack web application</li>
+                        <li>✅ Importance of testing and error handling</li>
+                        <li>✅ Responsive web design principles</li>
+                    </ul>
+                </div>
+
+                <div style="text-align: center; margin-top: 3rem;">
+                    <h3 style="color: var(--primary-light);">Thank You!</h3>
+                    <p>Any Questions?</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
